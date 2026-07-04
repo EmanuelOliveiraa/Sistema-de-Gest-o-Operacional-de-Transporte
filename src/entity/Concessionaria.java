@@ -2,7 +2,7 @@ package entity;
 import java.util.ArrayList;
 import java.util.List;
 public class Concessionaria {
-	private int id_concessionaria;
+	private int id;
 	private String nome;
 	private String cnpj;
 	private String endereco_garagem;
@@ -15,8 +15,8 @@ public class Concessionaria {
 	public List<Onibus> getFrota() {
 		return frota;
 	}
-	public void setFrota(List<Onibus> frota) {
-		this.frota = frota;
+	public void addFrota(Onibus onibus) {
+		frota.add(onibus);
 	}
 	public List<Funcionario> getFuncionarios() {
 		return funcionarios;
@@ -33,11 +33,11 @@ public class Concessionaria {
 	
 	
 	
-	public int getId_concessionaria() {
-		return id_concessionaria;
+	public int getId() {
+		return id;
 	}
-	public void setId_concessionaria(int id_concessionaria) {
-		this.id_concessionaria = id_concessionaria;
+	public void setId(int id_concessionaria) {
+		this.id = id_concessionaria;
 	}
 	public String getNome() {
 		return nome;

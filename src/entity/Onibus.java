@@ -1,18 +1,26 @@
 package entity;
 
 public class Onibus {
-	private int id_onibus;
+	private int id;
 	private String prefixo;
 	private String placa;
 	private String modelo;
 	private String status_operacional;
 	private int ano_fabricacao;
 	private int cap_passageiros;
-	public int getId_onibus() {
-		return id_onibus;
+	private Concessionaria concessionaria;
+	
+	public Concessionaria getConcessionaria() {
+		return concessionaria;
 	}
-	public void setId_onibus(int id_onibus) {
-		this.id_onibus = id_onibus;
+	public void setConcessionaria(Concessionaria concessionaria) {
+		this.concessionaria = concessionaria;
+	}
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
 	}
 	public String getPrefixo() {
 		return prefixo;
