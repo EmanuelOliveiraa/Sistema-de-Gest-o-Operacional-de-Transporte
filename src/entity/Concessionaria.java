@@ -21,8 +21,8 @@ public class Concessionaria {
 	public List<Funcionario> getFuncionarios() {
 		return funcionarios;
 	}
-	public void setFuncionarios(List<Funcionario> funcionarios) {
-		this.funcionarios = funcionarios;
+	public void addFuncionario(Funcionario funcionario) {
+		funcionarios.add(funcionario);
 	}
 	public List<Linha> getLinhas() {
 		return linhas;
