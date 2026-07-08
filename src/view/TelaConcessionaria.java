@@ -7,13 +7,21 @@ import entity.Concessionaria;
 
 public class TelaConcessionaria {
 	private ConcessionariaController controller;
-	Scanner imput = new Scanner(System.in);
+	private Scanner imput = new Scanner(System.in);
 	
 	public TelaConcessionaria(ConcessionariaController controller) {
 		this.controller =  controller;
 	}
 
-	public void cadastro() {
+	public void principal() {
+		System.out.println("TELA CONCESSIONARIA");
+		System.out.println("1. ADICIONAR");
+		System.out.println("2. LISTAR");
+		System.out.println("3. EDITAR");
+		System.out.println("4. REMOVER");
+	}
+
+	public void add() {
 		Concessionaria concessionaria = new Concessionaria();
 		System.out.println("CADASTRO DE CONCESSIONARIA");
 		System.out.print("ID: ");
@@ -27,7 +35,7 @@ public class TelaConcessionaria {
 		concessionaria.setEndereco_garagem(imput.nextLine());
 		System.out.print("TELEONE: ");
 		concessionaria.setTelefone(imput.nextLine());
-		controller.cadastrarConcessionaria(concessionaria);
+		controller.add(concessionaria);
 	}
 	
 	public void mostrar(Concessionaria concessionaria) {
@@ -44,12 +52,35 @@ public class TelaConcessionaria {
 		
 	}
 	
-	public void listagem() {
-		for(Concessionaria concessionaria : controller.getListConcessionaria()) {
+	public void list() {
+		for(Concessionaria concessionaria : controller.getList()) {
 			System.out.println("LISTA DE CONCESSIONARIAS");
 			mostrar(concessionaria);
 		}
 	}
+	
+	public void edit() {
+		System.out.println("ESCOLHA A CONCESSIONARIA PARA EDITAR");
+		System.out.println("ID: ");
+		int id = imput.nextInt();
+		System.out.print("NOME: ");
+		controller.get(id).setNome(imput.nextLine());
+		System.out.print("CNPJ: ");
+		controller.get(id).setCnpj(imput.nextLine());
+		System.out.print("ENDEREÇO DA GARAGEM: ");
+		controller.get(id).setEndereco_garagem(imput.nextLine());
+		System.out.print("TELEONE: ");
+		controller.get(id).setTelefone(imput.nextLine());
+	}
+	
+	public void remove() {
+		Concessionaria concessionaria;
+		System.out.println("ESCOLHA A CONCESSIONARI PARA REMOVER");
+		//fazer veriicação do id
+		concessionaria = controller.get(imput.nextInt());
+		controller.remove(concessionaria);
+	}
+	
 	public void escolherConc() {
 		System.out.println("ESCOLHA A CONCESSIONARIA PELO ID");
 	}
