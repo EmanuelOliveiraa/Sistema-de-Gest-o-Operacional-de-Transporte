@@ -19,6 +19,8 @@ public class TelaConcessionaria {
 		System.out.println("2. LISTAR");
 		System.out.println("3. EDITAR");
 		System.out.println("4. REMOVER");
+		System.out.println("0. SAIR");
+
 	}
 
 	public void add() {
