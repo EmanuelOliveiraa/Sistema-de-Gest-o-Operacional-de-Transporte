@@ -10,9 +10,18 @@ public class TelaOnibus {
 	public TelaOnibus(OnibusController controller) {
 		this.controller =  controller;
 	}
-	Scanner imput = new Scanner(System.in);
+	private Scanner imput = new Scanner(System.in);
 
-	public void cadastro() {
+		
+	public void principal() {
+		System.out.println("TELA ONIBUS");
+		System.out.println("1. ADICIONAR");
+		System.out.println("2. LISTAR");
+		System.out.println("3. EDITAR");
+		System.out.println("4. REMOVER");
+	}
+	
+	public void add() {
 		Onibus onibus = new Onibus();
 		System.out.println("CADASTRO DE ONIBUS");
 		System.out.print("ID: ");
@@ -30,7 +39,7 @@ public class TelaOnibus {
 		onibus.setAno_fabricacao(imput.nextInt());
 		System.out.print("CAP DE PASSAGEIROS: ");
 		onibus.setCap_passageiros(imput.nextInt());
-		controller.cadastrarOnibus(onibus);
+		controller.add(onibus);
 	}
 	
 	public void mostrar(Onibus onibus) {
@@ -52,6 +61,36 @@ public class TelaOnibus {
 		System.out.println(onibus.getConcessionaria().getNome());
 	}
 	
+	public void list() {
+		for(Onibus onibus : controller.getList()) {
+			mostrar(onibus);
+		}
+	}
 	
+	public void edit() {
+		System.out.println("ESCOLHA A CONCESSIONARIA PARA EDITAR");
+		System.out.println("ID: ");
+		int id = imput.nextInt();
+		System.out.print("PREFIXO: ");
+		controller.get(id).setPrefixo(imput.nextLine());
+		System.out.print("PLACA: ");
+		controller.get(id).setPlaca(imput.nextLine());
+		System.out.print("MODELO: ");
+		controller.get(id).setModelo(imput.nextLine());
+		System.out.print("STATUS OPERACIONAL: ");
+		controller.get(id).setStatus_operacional(imput.nextLine());
+		System.out.print("ANO FABRICAÇÃO: ");
+		controller.get(id).setAno_fabricacao(imput.nextInt());
+		System.out.print("CAP DE PASSAGEIROS: ");
+		controller.get(id).setCap_passageiros(imput.nextInt());
+	}
+	
+	public void remove() {
+		Onibus onibus;
+		System.out.println("ESCOLHA O ONIBUS PARA REMOVER");
+		//TODO fazer verificaçao do id
+		onibus = controller.get(imput.nextInt());
+		controller.remove(onibus);
+	}
 
 }
