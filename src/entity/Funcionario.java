@@ -1,6 +1,6 @@
 package entity;
 
-public class Funcionario {
+public abstract class Funcionario {
 	private int idFuncionario;
 	private String nome;
 	private String cpf;
