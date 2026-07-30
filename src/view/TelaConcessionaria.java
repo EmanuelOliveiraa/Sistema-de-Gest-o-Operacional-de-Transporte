@@ -1,17 +1,14 @@
 package view;
 
+import java.util.List;
 import java.util.Scanner;
 
-import controller.ConcessionariaController;
-import entity.Concessionaria;
+import model.Concessionaria;
 
 public class TelaConcessionaria {
-	private ConcessionariaController controller;
 	private Scanner imput = new Scanner(System.in);
 	
-	public TelaConcessionaria(ConcessionariaController controller) {
-		this.controller =  controller;
-	}
+	
 
 	public void principal() {
 		System.out.println("TELA CONCESSIONARIA");
@@ -23,7 +20,7 @@ public class TelaConcessionaria {
 
 	}
 
-	public void add() {
+	public Concessionaria cadastro() {
 		Concessionaria concessionaria = new Concessionaria();
 		System.out.println("CADASTRO DE CONCESSIONARIA");
 		System.out.print("ID: ");
@@ -37,7 +34,7 @@ public class TelaConcessionaria {
 		concessionaria.setEndereco_garagem(imput.nextLine());
 		System.out.print("TELEONE: ");
 		concessionaria.setTelefone(imput.nextLine());
-		controller.add(concessionaria);
+		return concessionaria;
 	}
 	
 	public void mostrar(Concessionaria concessionaria) {
@@ -54,40 +51,34 @@ public class TelaConcessionaria {
 		
 	}
 	
-	public void list() {
-		for(Concessionaria concessionaria : controller.getList()) {
+	public void list(List<Concessionaria> list) {
+		for(Concessionaria concessionaria : list) {
 			System.out.println("LISTA DE CONCESSIONARIAS");
 			mostrar(concessionaria);
 		}
 	}
 	
-	public void edit() {
-		System.out.println("ESCOLHA A CONCESSIONARIA PARA EDITAR");
-		System.out.println("ID: ");
-		int id = imput.nextInt();
+	public void edit(Concessionaria concessionaria) {
 		System.out.print("NOME: ");
-		controller.get(id).setNome(imput.nextLine());
+		concessionaria.setNome(imput.nextLine());
 		System.out.print("CNPJ: ");
-		controller.get(id).setCnpj(imput.nextLine());
+		concessionaria.setCnpj(imput.nextLine());
 		System.out.print("ENDEREÇO DA GARAGEM: ");
-		controller.get(id).setEndereco_garagem(imput.nextLine());
+		concessionaria.setEndereco_garagem(imput.nextLine());
 		System.out.print("TELEONE: ");
-		controller.get(id).setTelefone(imput.nextLine());
+		concessionaria.setTelefone(imput.nextLine());
 	}
 	
-	public void remove() {
-		Concessionaria concessionaria;
-		System.out.println("ESCOLHA A CONCESSIONARI PARA REMOVER");
-		//fazer veriicação do id
-		concessionaria = controller.get(imput.nextInt());
-		controller.remove(concessionaria);
+	public void remove(Concessionaria concessionaria) {
+		System.out.println("CONCESSIONARIA " + concessionaria.getNome() + " REMOVIDA");
 	}
 	
-	public void escolherConc() {
+	public int escolherConc() {
 		System.out.println("ESCOLHA A CONCESSIONARIA PELO ID");
+		int id = imput.nextInt();
+		imput.nextLine();
+		return id;
 	}
 	
-
-
 	
 }
